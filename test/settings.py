@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-44*#7ly3z!@%uc%j%4&b707gj1x!msymvyjx21=sl!pdfm%h0#
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -78,8 +78,8 @@ WSGI_APPLICATION = 'test.wsgi.application'
 
 DATABASES = {
     'default': dj_database_url.config(
-        default='postgresql://hnhatn:@gmail.com@localhost:5432/post',
-        conn_max_age=600
+        conn_max_age=600,
+        conn_health_checks=True,
     )
 } 
 
