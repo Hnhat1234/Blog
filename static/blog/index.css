@@ -1,0 +1,47 @@
+/* clean list layout */
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    background: white;
+    color: black;
+}
+
+/* each post card */
+div {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #ccc;
+}
+
+/* title */
+h2 {
+    font-size: 1.8rem;
+    margin: 0 0 0.25rem 0;
+    font-weight: 600;
+}
+
+/* description */
+p:first-of-type {
+    margin: 0.5rem 0 0.25rem;
+}
+
+/* date */
+p:last-of-type {
+    font-size: 0.85rem;
+    color: #444;
+    margin: 0 0 0.5rem;
+}
+
+/* read more link */
+a {
+    display: inline-block;
+    margin-top: 0.25rem;
+    color: black;
+    text-decoration: underline;
+}
+a:hover {
+    text-decoration: none;
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Blog</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'blog/index.css' %}">
+</head>
+<body>
+    <!-- Navigation bar – buttons styled as tabs -->
+    <div style="margin-bottom: 20px; border-bottom: 1px solid black;">
+        <form action="/" method="get" style="display: inline;">
+            <button type="submit" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; margin-right: 20px;">🏠 HOME</button>
+        </form>
+        <form action="/blog/" method="get" style="display: inline;">
+            <button type="submit" style="background: none; border: none; font-size: 1.2rem; cursor: pointer;">📝 BLOG</button>
+        </form>
+    </div>
+
+    <!-- Blog posts list -->
+    {% if blogs %}
+        {% for blog in blogs %}
+            <div>
+                <h2>{{ blog.name }}</h2>
+                <p>{{ blog.description }}</p>
+                <p>Published on: {{ blog.created_at|date:"F j, Y" }}</p>
+                <a href="{% url 'read' blog.id %}">Read more</a>
+            </div>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>No blog posts yet.</p>
+    {% endif %}
+</body>
+</html>

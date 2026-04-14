@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Blog</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'test/index.css' %}">
+</head>
+<body>
+    <!-- Tab navigation -->
+    <div style="margin-bottom: 20px; border-bottom: 1px solid black;">
+        <button id="homeTabBtn" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; margin-right: 20px;">🏠 HOME</button>
+        <button id="blogTabBtn" style="background: none; border: none; font-size: 1.2rem; cursor: pointer;">📝 BLOG</button>
+    </div>
+
+    <!-- Tab content containers -->
+    <div id="homeContent">
+        {% include 'test/templates/intro.html' %}
+    </div>
+
+    <div id="blogContent" style="display: none;">
+        
+    </div>
+
+    <script>
+        // Tab switching logic – works the same
+        const homeTab = document.getElementById('homeTabBtn');
+        const blogTab = document.getElementById('blogTabBtn');
+        const homeDiv = document.getElementById('homeContent');
+        const blogDiv = document.getElementById('blogContent');
+
+        function showHome() {
+            homeDiv.style.display = 'block';
+            blogDiv.style.display = 'none';
+        }
+
+        function showBlog() {
+            window.location.href = '/blog/'
+        }
+
+        homeTab.addEventListener('click', showHome);
+        blogTab.addEventListener('click', showBlog);
+    </script>
+</body>
+</html>
