@@ -1,8 +1,7 @@
-# Django (Latest Stable Release)
-Django==6.0.3
-
-# Database Adapter for PostgreSQL (Latest Stable Release)
-psycopg2-binary==2.9.11
-
-# Markdown Support (Latest Stable Release)
+asgiref==3.11.1
+brotli==1.2.0
+Django==6.0.4
 Markdown==3.10.2
+psycopg2-binary==2.9.11
+sqlparse==0.5.5
+whitenoise==6.12.0
