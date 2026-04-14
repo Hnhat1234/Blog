@@ -1,0 +1,8 @@
+# Django (Latest Stable Release)
+Django==6.0.3
+
+# Database Adapter for PostgreSQL (Latest Stable Release)
+psycopg2-binary==2.9.11
+
+# Markdown Support (Latest Stable Release)
+Markdown==3.10.2
