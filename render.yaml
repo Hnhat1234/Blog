@@ -1,5 +1,5 @@
 databases:
-  - name: blogdb
+  - name: post
     plan: free
     databaseName: post
     user: hnhatn
