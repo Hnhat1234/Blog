@@ -12,3 +12,4 @@ uvicorn==0.44.0
 whitenoise==6.12.0
 dj-database-url
 python-markdown-math==0.8
+Pygments
