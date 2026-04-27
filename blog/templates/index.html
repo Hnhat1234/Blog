@@ -8,44 +8,47 @@
 </head>
 <body>
     <!-- Navigation bar – buttons styled as tabs -->
-    <div style="margin-bottom: 20px; border-bottom: 1px solid black;">
+    <div class="navbar">
         <form action="/" method="get" style="display: inline;">
-            <button type="submit" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; margin-right: 20px;">🏠 HOME</button>
+            <button type="submit">🏠 HOME</button>
         </form>
         <form action="/blog/" method="get" style="display: inline;">
-            <button type="submit" style="background: none; border: none; font-size: 1.2rem; cursor: pointer;">📝 BLOG</button>
+            <button type="submit">📝 BLOG</button>
         </form>
     </div>
 
-    <!-- Blog posts list -->
-    {% if page_obj.object_list %}
-        {% for blog in page_obj.object_list %}
-            <div>
-                <h2>{{ blog.name }}</h2>
-                <p>{{ blog.description }}</p>
-                <p>Published on: {{ blog.created_at|date:"F j, Y" }}</p>
-                <a href="{% url 'read' blog.id %}">Read more</a>
-            </div>
-            <hr>
-        {% endfor %}
-    {% else %}
-        <p>No blog posts yet.</p>
-    {% endif %}
+    <!-- Blog posts container -->
+    <div class="posts-container">
+        {% if page_obj.object_list %}
+            {% for blog in page_obj.object_list %}
+                <div class="post-box">
+                    <div class="post-header">
+                        <h2>{{ blog.name }}</h2>
+                        <span class="post-date">{{ blog.created_at|date:"F j, Y" }}</span>
+                    </div>
+                    <p class="post-description">{{ blog.description }}</p>
+                    <a href="{% url 'read' blog.id %}" class="read-more">Read more →</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-posts">No blog posts yet.</p>
+        {% endif %}
+    </div>
 
     <!-- Pagination controls -->
-    <div style="margin-top: 30px; text-align: center;">
+    <div class="pagination">
         {% if page_obj.has_previous %}
-            <a href="?page=1">First</a>
-            <a href="?page={{ page_obj.previous_page_number }}">← Previous</a>
+            <a href="?page=1" class="pagination-btn">« First</a>
+            <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn">‹ Previous</a>
         {% endif %}
 
-        <span style="margin: 0 10px;">
+        <span class="pagination-info">
             Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
         </span>
 
         {% if page_obj.has_next %}
-            <a href="?page={{ page_obj.next_page_number }}">Next →</a>
-            <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+            <a href="?page={{ page_obj.next_page_number }}" class="pagination-btn">Next ›</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}" class="pagination-btn">Last »</a>
         {% endif %}
     </div>
 </body>
