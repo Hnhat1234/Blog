@@ -12,8 +12,7 @@ def Details(request):
    page_obj = page.get_page(page_number)
    
    context = {
-       'page_obj': page_obj,
-       'blogs': page_obj.object_list
+       'page_obj': page_obj
    }
    return render(request, 'blog/templates/index.html', context)
 
