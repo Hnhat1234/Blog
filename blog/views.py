@@ -7,7 +7,7 @@ from .models import Post
 def Details(request):
    Blog = Post.objects.all().order_by('-created_at')
    
-   page = Pagniator(Blog, 5)
+   page = Paginator(Blog, 5)
    page_number = request.GET.get('page')
    page_obj = page.get_page(page_number)
    
