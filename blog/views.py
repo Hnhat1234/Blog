@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.core.pagniator import Pagniator 
+from django.core.paginator import Paginator 
 from .models import Post 
 
 # Create your views here.
