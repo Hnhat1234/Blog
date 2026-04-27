@@ -2,11 +2,11 @@
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.6;
-    max-width: 900px;
+    max-width: 800px;
     margin: 0 auto;
     padding: 2rem 1rem;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    color: #333;
+    background: white;
+    color: black;
     min-height: 100vh;
 }
 
