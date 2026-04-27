@@ -22,37 +22,18 @@ body {
 
 .navbar button {
     font-family: inherit;
-    font-size: 1.1rem;
-    padding: 0.75rem 1.5rem;
+    font-size: 1.2rem;
+    padding: 0.5rem 1rem;
     background: none;
     border: none;
     cursor: pointer;
-    color: #333;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    position: relative;
+    color: black;
 }
 
 .navbar button:hover {
-    color: #0066cc;
-    transform: translateY(-2px);
+    text-decoration: underline;
 }
 
-.navbar button::after {
-    content: '';
-    position: absolute;
-    bottom: -1.5rem;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: #0066cc;
-    transform: scaleX(0);
-    transition: transform 0.3s ease;
-}
-
-.navbar button:hover::after {
-    transform: scaleX(1);
-}
 
 /* Posts container */
 .posts-container {
