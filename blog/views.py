@@ -1,13 +1,19 @@
 from django.shortcuts import render
+from django.core.pagniator import Pagniator 
 from .models import Post 
 
 # Create your views here.
 
 def Details(request):
-   Blog = Post.objects.all()
-
+   Blog = Post.objects.all().order_by('-created_at')
+   
+   page = Pagniator(Blog, 5)
+   page_number = request.GET.get('page')
+   page_obj = page.get_page(page_number)
+   
    context = {
-       'blogs': Blog
+       'page_obj': page_obj,
+       'blogs': page_obj.object_list
    }
    return render(request, 'blog/templates/index.html', context)
 

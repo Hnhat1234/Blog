@@ -18,8 +18,8 @@
     </div>
 
     <!-- Blog posts list -->
-    {% if blogs %}
-        {% for blog in blogs %}
+    {% if page_obj.object_list %}
+        {% for blog in page_obj.object_list %}
             <div>
                 <h2>{{ blog.name }}</h2>
                 <p>{{ blog.description }}</p>
@@ -31,5 +31,22 @@
     {% else %}
         <p>No blog posts yet.</p>
     {% endif %}
+
+    <!-- Pagination controls -->
+    <div style="margin-top: 30px; text-align: center;">
+        {% if page_obj.has_previous %}
+            <a href="?page=1">First</a>
+            <a href="?page={{ page_obj.previous_page_number }}">← Previous</a>
+        {% endif %}
+
+        <span style="margin: 0 10px;">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Next →</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+        {% endif %}
+    </div>
 </body>
 </html>
