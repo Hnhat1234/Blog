@@ -6,16 +6,15 @@ on: [push]
 
 jobs:
   collect_static_and_testing_server:
-    jobs:
-      runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
 
-      steps:
-        - uses: actions/checkout@v6
-        - uses: actions/setup-python@v6
-          with:
-            python-version: '3.13' 
-        - run: ./build.sh     
-        - run: python manage.py runserver
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13' 
+      - run: ./build.sh     
+      - run: python manage.py runserver
   
 
         
