@@ -7,15 +7,17 @@
     <link rel="stylesheet" href="{% static 'test/index.css' %}">
 </head>
 <body>
-    <!-- Tab navigation -->
-    <div style="margin-bottom: 20px; border-bottom: 1px solid black;">
-        <button id="homeTabBtn" >🏠 HOME</button>
-        <button id="blogTabBtn" >📝 BLOG</button>
+    <div class="navbar">
+        <button id="homeTabBtn" class="active-tab" aria-current="page">HOME</button>
+        <button id="blogTabBtn">BLOG</button>
     </div>
 
-    <!-- Tab content containers -->
     <div id="homeContent">
-        {% include 'test/templates/intro.html' %}
+        <section class="home-overview">
+            <div class="overview-copy">
+                {% include 'test/templates/intro.html' %}
+            </div>
+        </section>
 
         <footer class="social-links" aria-label="Social links">
             <a href="https://github.com/Hnhat1234" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
@@ -24,18 +26,17 @@
             <a href="mailto:hnhat123n@gmail.com" aria-label="Send email">
                 <img src="{% static 'Icon/gmail.png' %}" alt="Gmail">
             </a>
-            <a href="https://www.facebook.com/hnhatn6969" target="_blank" aria-label="Facebook profile">
-                <img src="{% static 'Icon/2023_Facebook_icon.svg.png' %}"https://www.facebook.com/hnhatn6969 alt="Facebook">
+            <a href="https://www.facebook.com/hnhatn6969" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile">
+                <img src="{% static 'Icon/2023_Facebook_icon.svg.png' %}" alt="Facebook">
             </a>
         </footer>
     </div>
 
     <div id="blogContent" style="display: none;">
-        
+
     </div>
 
     <script>
-        // Tab switching logic – works the same
         const homeTab = document.getElementById('homeTabBtn');
         const blogTab = document.getElementById('blogTabBtn');
         const homeDiv = document.getElementById('homeContent');
@@ -47,7 +48,7 @@
         }
 
         function showBlog() {
-            window.location.href = '/blog/'
+            window.location.href = '/blog/';
         }
 
         homeTab.addEventListener('click', showHome);

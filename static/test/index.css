@@ -1,47 +1,90 @@
-/* main.css - black & white, readable */
-
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.6;
-    max-width: 800px;
+    max-width: 860px;
     margin: 0 auto;
-    padding: 2rem 1rem;
-    background: white;
-    color: black;
+    padding: 2rem 1rem 3rem;
+    background: #f7f7f5;
+    color: #111111;
     min-height: 100vh;
 }
 
-/* Tab navigation */
-div[style*="border-bottom"] {
-    text-align: center;
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #d8d6d1;
 }
 
-button {
+.navbar button {
     font-family: inherit;
-    font-size: 1.2rem;
-    padding: 0.5rem 1rem;
-    background: none;
-    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.65rem 1rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 999px;
     cursor: pointer;
-    color: black;
+    color: #343434;
+    letter-spacing: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-button:hover {
-    text-decoration: underline;
+.navbar button:hover,
+.navbar button:focus-visible,
+.navbar .active-tab {
+    background: #ffffff;
+    border-color: #d8d6d1;
+    color: #111111;
 }
 
-/* Content containers */
-#homeContent, #blogContent {
-    margin-top: 2rem;
+#homeContent,
+#blogContent {
+    margin-top: 0;
+}
+
+.home-overview {
+    margin-bottom: 2rem;
+}
+
+.overview-copy {
+    background: #ffffff;
+    border: 1px solid #e3e1dc;
+    border-radius: 8px;
+    padding: 1.75rem 1.5rem;
+    box-shadow: 0 12px 30px rgba(24, 24, 24, 0.06);
+}
+
+.overview-copy h1 {
+    margin: 0 0 0.9rem;
+    font-size: 2.3rem;
+    line-height: 1.1;
+    color: #171717;
+}
+
+.overview-copy p {
+    margin: 0 0 1rem;
+    color: #515151;
+    line-height: 1.75;
+    max-width: 58ch;
+}
+
+.overview-copy p:last-child {
+    margin-bottom: 0;
 }
 
 .social-links {
     display: flex;
     justify-content: center;
-    gap: 1rem;
-    margin-top: 3rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid black;
+    gap: 0.9rem;
+    margin-top: 0;
+    padding: 1rem;
+    background: #ffffff;
+    border: 1px solid #e3e1dc;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(24, 24, 24, 0.06);
 }
 
 .social-links a {
@@ -50,38 +93,69 @@ button:hover {
     justify-content: center;
     width: 44px;
     height: 44px;
-    border: 1px solid black;
-    border-radius: 50%;
-    transition: transform 0.2s ease, background 0.2s ease;
+    border: 1px solid #d8d6d1;
+    border-radius: 999px;
+    background: #f8f7f3;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.social-links a:hover {
-    background: #f2f2f2;
+.social-links a:hover,
+.social-links a:focus-visible {
+    background: #ffffff;
+    border-color: #1f4fb6;
     transform: translateY(-2px);
 }
 
 .social-links img {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     object-fit: contain;
 }
 
-/* Headings */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     line-height: 1.2;
 }
 
-/* Links */
 a {
-    color: black;
-    text-decoration: underline;
-}
-
-a:hover {
+    color: #1f4fb6;
     text-decoration: none;
 }
 
-/* Improve readability */
-p, li {
+a:hover,
+a:focus-visible {
+    text-decoration: underline;
+}
+
+p,
+li {
     margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem 1rem 2rem;
+    }
+
+    .overview-copy {
+        padding: 1.3rem;
+    }
+
+    .overview-copy h1 {
+        font-size: 1.95rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .navbar {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 0.75rem;
+    }
+
+    .social-links {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
 }
