@@ -78,6 +78,7 @@ WSGI_APPLICATION = 'test.wsgi.application'
 
 DATABASES = {
     'default': dj_database_url.config(
+        default=os.environ.get('blog_post_POSTGRES_URL'),
         conn_max_age=600,
         conn_health_checks=True,
     )
