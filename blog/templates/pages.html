@@ -6,7 +6,7 @@
     {% load markdown_extras %}
     {% load static %}
     <link rel="stylesheet" href="{% static 'blog/content.css' %}">
-    
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
@@ -19,20 +19,98 @@
             document.querySelectorAll('pre code').forEach(block => {
                 hljs.highlightElement(block);
             });
+
+            const contentRoot = document.querySelector('.article-content');
+            const progressBar = document.querySelector('.reading-progress span');
+            const tocList = document.querySelector('.toc-list');
+            const tocCard = document.querySelector('.toc-card');
+            const headings = contentRoot ? Array.from(contentRoot.querySelectorAll('h2, h3')) : [];
+
+            headings.forEach((heading, index) => {
+                if (!heading.id) {
+                    heading.id = `section-${index + 1}`;
+                }
+
+                const item = document.createElement('li');
+                item.className = heading.tagName.toLowerCase() === 'h3' ? 'toc-child' : '';
+
+                const link = document.createElement('a');
+                link.href = `#${heading.id}`;
+                link.textContent = heading.textContent;
+
+                item.appendChild(link);
+                tocList.appendChild(item);
+            });
+
+            if (!headings.length) {
+                tocCard.hidden = true;
+            }
+
+            const updateProgress = () => {
+                if (!contentRoot) {
+                    return;
+                }
+
+                const rect = contentRoot.getBoundingClientRect();
+                const viewport = window.innerHeight;
+                const total = rect.height - viewport;
+                const consumed = Math.min(Math.max(-rect.top, 0), Math.max(total, 0));
+                const width = total > 0 ? (consumed / total) * 100 : 100;
+                progressBar.style.width = `${width}%`;
+            };
+
+            updateProgress();
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            window.addEventListener('resize', updateProgress);
+
+            const copyButton = document.querySelector('.copy-link');
+            if (copyButton) {
+                copyButton.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(window.location.href);
+                        copyButton.textContent = 'Link copied';
+                        window.setTimeout(() => {
+                            copyButton.textContent = 'Copy link';
+                        }, 1600);
+                    } catch (error) {
+                        copyButton.textContent = 'Copy unavailable';
+                    }
+                });
+            }
         });
     </script>
 </head>
 <body>
-    <article>
-        <h1>{{ post.name }}</h1>
-        <p><em>Posted on {{ post.created_at|date:"F j, Y" }}</em></p>
-        <div>
-            {{ post.content|markdown|safe }}       
-        </div>
-    </article>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
 
-    <p>
-        <a href="{% url 'detail' %}">Back</a>
-    </p>
+    <div class="page-shell">
+        <div class="article-toolbar">
+            <div class="toolbar-links">
+                <a href="/" class="toolbar-link">Home</a>
+                <a href="{% url 'detail' %}" class="toolbar-link">Back to blog</a>
+            </div>
+            <button type="button" class="copy-link">Copy link</button>
+        </div>
+
+        <article>
+            <header class="article-header">
+                <p class="article-kicker">Blog post</p>
+                <h1>{{ post.name }}</h1>
+                <div class="article-meta">
+                    <span>Posted on {{ post.created_at|date:"F j, Y" }}</span>
+                    <span>{{ post.read_time }} min read</span>
+                </div>
+            </header>
+
+            <nav class="toc-card" aria-label="Table of contents">
+                <p>On this page</p>
+                <ol class="toc-list"></ol>
+            </nav>
+
+            <div class="article-content">
+                {{ post.content|markdown|safe }}
+            </div>
+        </article>
+    </div>
 </body>
 </html>

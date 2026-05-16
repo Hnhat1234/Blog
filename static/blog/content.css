@@ -1,129 +1,271 @@
-/* content.css – for blog post detail page (pages.html) */
-
 body {
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: 1.1rem;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 1.08rem;
     line-height: 1.8;
-    max-width: 800px;
-    margin: 2rem auto;
-    padding: 0 1.5rem;
-    background: white;
-    color: black;
+    margin: 0;
+    padding: 0;
+    background: #f7f7f5;
+    color: #151515;
 }
 
-/* Article container */
-article {
-    margin-bottom: 2rem;
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(39, 98, 216, 0.1);
+    z-index: 20;
 }
 
-/* Post title */
-article h1 {
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    font-size: 2.2rem;
+.reading-progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: #2762d8;
+    transition: width 0.1s linear;
+}
+
+.page-shell {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+}
+
+.article-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.toolbar-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.toolbar-link,
+.copy-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid #d8d6d1;
+    background: #ffffff;
+    color: #232323;
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.92rem;
     font-weight: 600;
-    line-height: 1.2;
-    margin: 0 0 0.5rem 0;
+}
+
+.copy-link {
+    cursor: pointer;
+}
+
+article {
+    background: #ffffff;
+    border: 1px solid #e1dfda;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 18px 40px rgba(24, 24, 24, 0.06);
+}
+
+.article-header {
+    margin-bottom: 1.5rem;
+}
+
+.article-kicker {
+    margin: 0 0 0.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8c4b2f;
+    font-weight: 700;
+}
+
+.article-header h1 {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 2.4rem;
+    font-weight: 650;
+    line-height: 1.15;
+    margin: 0;
     text-align: left;
 }
 
-/* Post date */
-article p em {
-    font-size: 0.9rem;
-    color: #444;
-    font-style: italic;
-    display: block;
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 0.5rem;
+.article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
 }
 
-/* Content div – justified text */
-article div {
+.article-meta span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    background: #f5f4f0;
+    border: 1px solid #e1dfda;
+    color: #4f4f4f;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.toc-card {
+    margin: 0 0 1.75rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid #e1dfda;
+    border-radius: 8px;
+    background: #fbfaf7;
+}
+
+.toc-card p {
+    margin: 0 0 0.7rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #222222;
+}
+
+.toc-list {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+.toc-list li + li {
+    margin-top: 0.35rem;
+}
+
+.toc-list a {
+    color: #1f4fb6;
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.95rem;
+}
+
+.toc-child {
+    margin-left: 1rem;
+}
+
+.article-content {
     text-align: justify;
     text-justify: inter-word;
 }
 
-/* Paragraphs inside content */
-article div p {
+.article-content p {
     margin-bottom: 1.2rem;
 }
 
-/* Headings within content (Markdown ##, ###) */
-article div h1, article div h2, article div h3, 
-article div h4, article div h5, article div h6 {
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    font-weight: 600;
-    margin: 1.5rem 0 0.75rem 0;
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-weight: 650;
+    margin: 1.8rem 0 0.85rem;
     text-align: left;
+    scroll-margin-top: 1rem;
 }
 
-article div h1 { font-size: 1.8rem; }
-article div h2 { font-size: 1.5rem; }
-article div h3 { font-size: 1.3rem; }
-article div h4 { font-size: 1.1rem; }
+.article-content h1 { font-size: 1.85rem; }
+.article-content h2 { font-size: 1.55rem; }
+.article-content h3 { font-size: 1.3rem; }
+.article-content h4 { font-size: 1.12rem; }
 
-/* Lists within content */
-article div ul, article div ol {
-    margin: 0.5rem 0 1rem 1.5rem;
+.article-content ul,
+.article-content ol {
+    margin: 0.5rem 0 1rem 1.4rem;
     padding-left: 0.5rem;
 }
 
-article div li {
-    margin-bottom: 0.25rem;
+.article-content li {
+    margin-bottom: 0.3rem;
 }
 
-/* Blockquotes */
-article div blockquote {
-    margin: 1rem 0;
-    padding-left: 1.5rem;
-    border-left: 3px solid #999;
+.article-content blockquote {
+    margin: 1.2rem 0;
+    padding: 0.2rem 0 0.2rem 1rem;
+    border-left: 3px solid #b8a48f;
     font-style: italic;
-    color: #333;
+    color: #333333;
+    background: #fbfaf7;
 }
 
-/* Code blocks */
-article div pre {
-    background: #f5f5f5;
+.article-content pre {
+    background: #111827;
     padding: 1rem;
     overflow-x: auto;
-    font-family: 'Courier New', Courier, monospace;
+    font-family: "Courier New", Courier, monospace;
     font-size: 0.9rem;
-    border: 1px solid #ddd;
+    border-radius: 8px;
     margin: 1rem 0;
 }
 
-/* Inline code */
-article div code {
-    font-family: 'Courier New', Courier, monospace;
-    background: #f5f5f5;
-    padding: 0.2rem 0.3rem;
+.article-content code {
+    font-family: "Courier New", Courier, monospace;
+    background: #f2f1ed;
+    padding: 0.2rem 0.35rem;
     font-size: 0.9em;
+    border-radius: 4px;
 }
 
-/* Images within content */
-article div img {
+.article-content pre code {
+    background: transparent;
+    padding: 0;
+}
+
+.article-content img {
     max-width: 100%;
     height: auto;
     display: block;
-    margin: 1rem auto;
+    margin: 1.4rem auto;
+    border-radius: 8px;
 }
 
-/* Horizontal rules */
-article div hr {
+.article-content hr {
     border: none;
-    border-top: 1px solid #ccc;
-    margin: 1.5rem 0;
+    border-top: 1px solid #d8d6d1;
+    margin: 2rem 0;
 }
 
-/* Back link */
-p a {
-    display: inline-block;
-    margin-top: 1rem;
-    color: black;
-    text-decoration: underline;
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+.article-content a {
+    color: #1f4fb6;
 }
 
-p a:hover {
-    text-decoration: none;
+@media (max-width: 768px) {
+    .page-shell {
+        padding: 1.25rem 1rem 2rem;
+    }
+
+    .article-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar-links {
+        width: 100%;
+    }
+
+    .toolbar-link,
+    .copy-link {
+        width: 100%;
+    }
+
+    article {
+        padding: 1.3rem;
+    }
+
+    .article-header h1 {
+        font-size: 2rem;
+    }
 }

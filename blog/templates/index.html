@@ -7,27 +7,55 @@
     <link rel="stylesheet" href="{% static 'blog/index.css' %}">
 </head>
 <body>
-    <!-- Navigation bar – buttons styled as tabs -->
     <div class="navbar">
         <form action="/" method="get" style="display: inline;">
-            <button type="submit">🏠 HOME</button>
+            <button type="submit">HOME</button>
         </form>
         <form action="/blog/" method="get" style="display: inline;">
-            <button type="submit">📝 BLOG</button>
+            <button type="submit" class="active-tab" aria-current="page">BLOG</button>
         </form>
     </div>
 
-    <!-- Blog posts container -->
+    <section class="blog-overview">
+        <div>
+            <p class="overview-kicker">Personal writing archive</p>
+            <h1>Recent posts and technical notes</h1>
+            <p class="overview-description">
+                A clean index of essays, experiments, and work logs, kept in chronological order.
+            </p>
+        </div>
+        <div class="overview-metrics" aria-label="Blog metrics">
+            <div class="metric-card">
+                <span class="metric-label">Posts</span>
+                <strong>{{ total_posts }}</strong>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Showing</span>
+                <strong>{{ page_start }}-{{ page_end }}</strong>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Page</span>
+                <strong>{{ page_obj.number }}/{{ page_obj.paginator.num_pages }}</strong>
+            </div>
+        </div>
+    </section>
+
     <div class="posts-container">
         {% if page_obj.object_list %}
             {% for blog in page_obj.object_list %}
                 <div class="post-box">
                     <div class="post-header">
                         <h2>{{ blog.name }}</h2>
-                        <span class="post-date">{{ blog.created_at|date:"F j, Y" }}</span>
+                        <div class="post-meta">
+                            <span class="post-date">{{ blog.created_at|date:"F j, Y" }}</span>
+                            <span class="post-reading-time">{{ blog.read_time }} min read</span>
+                        </div>
                     </div>
                     <p class="post-description">{{ blog.desription }}</p>
-                    <a href="{% url 'read' blog.id %}" class="read-more">Read more →</a>
+                    <div class="post-footer">
+                        <span class="post-index">Post {{ forloop.counter0|add:page_start }}</span>
+                        <a href="{% url 'read' blog.id %}" class="read-more">Read more -></a>
+                    </div>
                 </div>
             {% endfor %}
         {% else %}
@@ -35,11 +63,10 @@
         {% endif %}
     </div>
 
-    <!-- Pagination controls -->
     <div class="pagination">
         {% if page_obj.has_previous %}
-            <a href="?page=1" class="pagination-btn">« First</a>
-            <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn">‹ Previous</a>
+            <a href="?page=1" class="pagination-btn"><< First</a>
+            <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn">< Previous</a>
         {% endif %}
 
         <span class="pagination-info">
@@ -47,8 +74,8 @@
         </span>
 
         {% if page_obj.has_next %}
-            <a href="?page={{ page_obj.next_page_number }}" class="pagination-btn">Next ›</a>
-            <a href="?page={{ page_obj.paginator.num_pages }}" class="pagination-btn">Last »</a>
+            <a href="?page={{ page_obj.next_page_number }}" class="pagination-btn">Next ></a>
+            <a href="?page={{ page_obj.paginator.num_pages }}" class="pagination-btn">Last >></a>
         {% endif %}
     </div>
 </body>
