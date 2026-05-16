@@ -76,13 +76,20 @@ WSGI_APPLICATION = 'test.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+# Use NON_POOLING for migrations and admin tasks
+DATABASE_URL = os.environ.get('blog_post_POSTGRES_URL_NON_POOLING')
+if not DATABASE_URL:
+    # fallback to normal URL for runtime (read/write queries)
+    DATABASE_URL = os.environ.get('blog_post_POSTGRES_URL')
+
 DATABASES = {
     'default': dj_database_url.config(
-        default=os.environ.get('blog_post_POSTGRES_URL'),
+        default=DATABASE_URL,
         conn_max_age=600,
         conn_health_checks=True,
+        ssl_require=True   # Supabase requires SSL
     )
-} 
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
