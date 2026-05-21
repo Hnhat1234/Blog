@@ -63,8 +63,8 @@
             window.addEventListener('scroll', updateProgress, { passive: true });
             window.addEventListener('resize', updateProgress);
 
-            const copyButton = document.querySelector('.copy-link');
-            if (copyButton) {
+            const copyButtons = document.querySelectorAll('.copy-link');
+            copyButtons.forEach(copyButton => {
                 copyButton.addEventListener('click', async () => {
                     try {
                         await navigator.clipboard.writeText(window.location.href);
@@ -76,12 +76,13 @@
                         copyButton.textContent = 'Copy unavailable';
                     }
                 });
-            }
+            });
         });
     </script>
 </head>
 <body>
     <div class="reading-progress" aria-hidden="true"><span></span></div>
+    <div class="breeze-backdrop" aria-hidden="true"></div>
 
     <div class="page-shell">
         <div class="article-toolbar">
@@ -110,6 +111,11 @@
             <div class="article-content">
                 {{ post.content|markdown|safe }}
             </div>
+
+            <footer class="article-footer">
+                <a href="{% url 'detail' %}">Back to all posts</a>
+                <button type="button" class="copy-link">Copy link</button>
+            </footer>
         </article>
     </div>
 </body>

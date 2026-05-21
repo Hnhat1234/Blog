@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="{% static 'blog/index.css' %}">
 </head>
 <body>
+    <div class="breeze-backdrop" aria-hidden="true"></div>
+
     <div class="navbar">
         <form action="/" method="get" style="display: inline;">
             <button type="submit">HOME</button>
@@ -18,11 +20,15 @@
 
     <section class="blog-overview">
         <div>
-            <p class="overview-kicker">Personal writing archive</p>
+            <p class="overview-kicker">Breeze journal</p>
             <h1>Recent posts and technical notes</h1>
             <p class="overview-description">
-                I like cheese.
+                Light notes, practical ideas, and quiet experiments collected in one place.
             </p>
+            <div class="overview-actions" aria-label="Blog shortcuts">
+                <a href="#posts" class="overview-link">Browse posts</a>
+                <span>Updated as ideas arrive</span>
+            </div>
         </div>
         <div class="overview-metrics" aria-label="Blog metrics">
             <div class="metric-card">
@@ -40,7 +46,12 @@
         </div>
     </section>
 
-    <div class="posts-container">
+    <div class="section-heading">
+        <p>Latest writing</p>
+        <span>{{ total_posts }} posts in the archive</span>
+    </div>
+
+    <div class="posts-container" id="posts">
         {% if page_obj.object_list %}
             {% for blog in page_obj.object_list %}
                 <div class="post-box">
