@@ -23,7 +23,8 @@ body {
 
 .header-inner,
 .footer-inner,
-.home-overview {
+.home-overview,
+.home-image {
     width: 100%;
     max-width: 1024px;
     margin: 0 auto;
@@ -93,7 +94,7 @@ body {
 
 .home-overview {
     padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-bottom: 2rem;
 }
 
 .overview-copy {
@@ -133,6 +134,20 @@ body {
 .overview-copy .overview-kicker + h1,
 .overview-copy h1 + p {
     margin-top: 0;
+}
+
+.home-image {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 4rem;
+}
+
+.home-image img {
+    display: block;
+    width: min(100%, 360px);
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
 }
 
 .site-footer {
@@ -199,7 +214,7 @@ body {
 
     .home-overview {
         padding-top: 2.5rem;
-        padding-bottom: 2.5rem;
+        padding-bottom: 1.5rem;
     }
 
     .overview-copy {
@@ -214,9 +229,15 @@ body {
 @media (max-width: 560px) {
     .header-inner,
     .footer-inner,
-    .home-overview {
+    .home-overview,
+    .home-image {
         padding-left: 1rem;
         padding-right: 1rem;
+    }
+
+    .home-image img {
+        width: min(100%, 300px);
+        border-radius: 14px;
     }
 
     .footer-links {
