@@ -7,28 +7,48 @@
     <link rel="stylesheet" href="{% static 'test/index.css' %}">
 </head>
 <body>
-    <div class="navbar">
-        <button id="homeTabBtn" class="active-tab" aria-current="page">HOME</button>
-        <button id="blogTabBtn">BLOG</button>
-    </div>
+    <header class="site-header">
+        <div class="header-inner">
+            <div>
+                <h1>hnhatn's Blog</h1>
+                <p>Try Hard.</p>
+            </div>
+
+            <nav class="navbar" aria-label="Primary navigation">
+                <button id="homeTabBtn" class="active-tab" aria-current="page">Home</button>
+                <button id="blogTabBtn">Articles</button>
+                <a href="mailto:hnhat123n@gmail.com">Contact</a>
+            </nav>
+        </div>
+    </header>
 
     <div id="homeContent">
         <section class="home-overview">
             <div class="overview-copy">
+                <p class="overview-kicker">Welcome</p>
                 {% include 'test/templates/intro.html' %}
+                <a class="primary-action" href="/blog/">Read Latest Posts</a>
             </div>
         </section>
 
-        <footer class="social-links" aria-label="Social links">
-            <a href="https://github.com/Hnhat1234" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-                <img src="{% static 'Icon/github.png' %}" alt="GitHub">
-            </a>
-            <a href="mailto:hnhat123n@gmail.com" aria-label="Send email">
-                <img src="{% static 'Icon/gmail.png' %}" alt="Gmail">
-            </a>
-            <a href="https://www.facebook.com/hnhatn6969" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile">
-                <img src="{% static 'Icon/2023_Facebook_icon.svg.png' %}" alt="Facebook">
-            </a>
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <p>© 2026 Minh's Blog. All rights reserved.</p>
+                <div class="social-links" aria-label="Social links">
+                    <a href="https://github.com/Hnhat1234" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                        <img src="{% static 'Icon/github.png' %}" alt="GitHub">
+                        <span>GitHub</span>
+                    </a>
+                    <a href="mailto:hnhat123n@gmail.com" aria-label="Send email">
+                        <img src="{% static 'Icon/gmail.png' %}" alt="Gmail">
+                        <span>Email</span>
+                    </a>
+                    <a href="https://www.facebook.com/hnhatn6969" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile">
+                        <img src="{% static 'Icon/2023_Facebook_icon.svg.png' %}" alt="Facebook">
+                        <span>Facebook</span>
+                    </a>
+                </div>
+            </div>
         </footer>
     </div>
 

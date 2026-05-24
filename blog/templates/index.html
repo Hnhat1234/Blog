@@ -7,38 +7,29 @@
     <link rel="stylesheet" href="{% static 'blog/index.css' %}">
 </head>
 <body>
-    <div class="breeze-backdrop" aria-hidden="true"></div>
+    <header class="site-header">
+        <div class="header-inner">
+            <div>
+                <h1>hnhatn's Blog</h1>
+                <p>Try hard</p>
+            </div>
 
-    <div class="navbar">
-        <form action="/" method="get" style="display: inline;">
-            <button type="submit">HOME</button>
-        </form>
-        <form action="/blog/" method="get" style="display: inline;">
-            <button type="submit" class="active-tab" aria-current="page">BLOG</button>
-        </form>
-    </div>
+            <nav class="navbar" aria-label="Primary navigation">
+                <a href="/">Home</a>
+                <a href="/blog/" class="active-tab" aria-current="page">Articles</a>
+                <a href="mailto:hnhat123n@gmail.com">Contact</a>
+            </nav>
+        </div>
+    </header>
 
     <section class="blog-overview">
         <div>
-            <p class="overview-kicker">My Journal</p>
-            <h1>Posts</h1>
+            <p class="overview-kicker">Welcome</p>
+            <h1>Posts.</h1>
             <p class="overview-description">
                 I like cheese.
             </p>
-        </div>
-        <div class="overview-metrics" aria-label="Blog metrics">
-            <div class="metric-card">
-                <span class="metric-label">Posts</span>
-                <strong>{{ total_posts }}</strong>
-            </div>
-            <div class="metric-card">
-                <span class="metric-label">Showing</span>
-                <strong>{{ page_start }}-{{ page_end }}</strong>
-            </div>
-            <div class="metric-card">
-                <span class="metric-label">Page</span>
-                <strong>{{ page_obj.number }}/{{ page_obj.paginator.num_pages }}</strong>
-            </div>
+            <a class="primary-action" href="#posts">Read Latest Posts</a>
         </div>
     </section>
 
@@ -50,20 +41,17 @@
     <div class="posts-container" id="posts">
         {% if page_obj.object_list %}
             {% for blog in page_obj.object_list %}
-                <div class="post-box">
+                <article class="post-box">
+                    <p class="post-date">{{ blog.created_at|date:"F j, Y" }}</p>
                     <div class="post-header">
                         <h2>{{ blog.name }}</h2>
-                        <div class="post-meta">
-                            <span class="post-date">{{ blog.created_at|date:"F j, Y" }}</span>
-                            <span class="post-reading-time">{{ blog.read_time }} min read</span>
-                        </div>
                     </div>
                     <p class="post-description">{{ blog.desription }}</p>
                     <div class="post-footer">
-                        <span class="post-index">Post {{ forloop.counter0|add:page_start }}</span>
+                        <span class="post-index">{{ blog.read_time }} min read</span>
                         <a href="{% url 'read' blog.id %}" class="read-more">Read more -></a>
                     </div>
-                </div>
+                </article>
             {% endfor %}
         {% else %}
             <p class="no-posts">No blog posts yet.</p>
@@ -85,5 +73,16 @@
             <a href="?page={{ page_obj.paginator.num_pages }}" class="pagination-btn">Last >></a>
         {% endif %}
     </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>© 2026 hnhatn's Blog. All rights reserved.</p>
+            <div>
+                <a href="https://github.com/Hnhat1234" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="mailto:hnhat123n@gmail.com">Email</a>
+                <a href="https://www.facebook.com/hnhatn6969" target="_blank" rel="noopener noreferrer">Facebook</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
