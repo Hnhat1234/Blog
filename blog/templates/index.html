@@ -5,13 +5,17 @@
     <title>hnhatn's blog</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'blog/index.css' %}">
+    <link rel="icon" href="{% static 'Icon/github.png' %}">
 </head>
 <body>
     <header class="site-header">
         <div class="header-inner">
-            <div>
-                <h1>hnhatn's Blog</h1>
-                <p>Try Hard</p>
+            <div class="brand">
+                <img src="{% static 'Icon/github.png' %}" alt="" class="brand-icon">
+                <div>
+                    <h1>hnhatn's Blog</h1>
+                    <p>Try Hard</p>
+                </div>
             </div>
 
             <nav class="navbar" aria-label="Primary navigation">
@@ -77,10 +81,19 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <p>© 2026 hnhatn's Blog. All rights reserved.</p>
-            <div>
-                <a href="https://github.com/Hnhat1234" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="mailto:hnhat123n@gmail.com">Email</a>
-                <a href="https://www.facebook.com/hnhatn6969" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <div class="footer-links" aria-label="Social links">
+                <a href="https://github.com/Hnhat1234" target="_blank" rel="noopener noreferrer">
+                    <img src="{% static 'Icon/github.png' %}" alt="">
+                    <span>GitHub</span>
+                </a>
+                <a href="mailto:hnhat123n@gmail.com">
+                    <img src="{% static 'Icon/gmail.png' %}" alt="">
+                    <span>Email</span>
+                </a>
+                <a href="https://www.facebook.com/hnhatn6969" target="_blank" rel="noopener noreferrer">
+                    <img src="{% static 'Icon/2023_Facebook_icon.svg.png' %}" alt="">
+                    <span>Facebook</span>
+                </a>
             </div>
         </div>
     </footer>
