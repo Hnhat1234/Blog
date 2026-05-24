@@ -28,14 +28,15 @@
 
     <div id="homeContent">
         <section class="home-overview">
-            <div class="overview-copy">
-                <p class="overview-kicker">Welcome</p>
-                {% include 'test/templates/intro.html' %}
+            <div class="overview-card">
+                <div class="overview-copy">
+                    <p class="overview-kicker">Welcome</p>
+                    {% include 'test/templates/intro.html' %}
+                </div>
+                <div class="home-image" aria-label="No stress just vibing">
+                    <img src="{% static 'Image/cat.jpg' %}" alt="No stress just vibing cat">
+                </div>
             </div>
-        </section>
-
-        <section class="home-image" aria-label="No stress just vibing">
-            <img src="{% static 'Image/cat.jpg' %}" alt="No stress just vibing cat">
         </section>
 
         <footer class="site-footer">
