@@ -15,8 +15,8 @@
             </div>
 
             <nav class="navbar" aria-label="Primary navigation">
-                <button id="homeTabBtn" class="active-tab" aria-current="page">Home</button>
-                <button id="blogTabBtn">Articles</button>
+                <a href="/" class="active-tab" aria-current="page">Home</a>
+                <a href="/blog/">Articles</a>
                 <a href="mailto:hnhat123n@gmail.com">Contact</a>
             </nav>
         </div>
@@ -27,52 +27,19 @@
             <div class="overview-copy">
                 <p class="overview-kicker">Welcome</p>
                 {% include 'test/templates/intro.html' %}
-                <a class="primary-action" href="/blog/">Read Latest Posts</a>
             </div>
         </section>
 
         <footer class="site-footer">
             <div class="footer-inner">
                 <p>© 2026 Minh's Blog. All rights reserved.</p>
-                <div class="social-links" aria-label="Social links">
-                    <a href="https://github.com/Hnhat1234" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-                        <img src="{% static 'Icon/github.png' %}" alt="GitHub">
-                        <span>GitHub</span>
-                    </a>
-                    <a href="mailto:hnhat123n@gmail.com" aria-label="Send email">
-                        <img src="{% static 'Icon/gmail.png' %}" alt="Gmail">
-                        <span>Email</span>
-                    </a>
-                    <a href="https://www.facebook.com/hnhatn6969" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile">
-                        <img src="{% static 'Icon/2023_Facebook_icon.svg.png' %}" alt="Facebook">
-                        <span>Facebook</span>
-                    </a>
+                <div class="footer-links" aria-label="Social links">
+                    <a href="https://github.com/Hnhat1234" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="mailto:hnhat123n@gmail.com">Email</a>
+                    <a href="https://www.facebook.com/hnhatn6969" target="_blank" rel="noopener noreferrer">Facebook</a>
                 </div>
             </div>
         </footer>
     </div>
-
-    <div id="blogContent" style="display: none;">
-
-    </div>
-
-    <script>
-        const homeTab = document.getElementById('homeTabBtn');
-        const blogTab = document.getElementById('blogTabBtn');
-        const homeDiv = document.getElementById('homeContent');
-        const blogDiv = document.getElementById('blogContent');
-
-        function showHome() {
-            homeDiv.style.display = 'block';
-            blogDiv.style.display = 'none';
-        }
-
-        function showBlog() {
-            window.location.href = '/blog/';
-        }
-
-        homeTab.addEventListener('click', showHome);
-        blogTab.addEventListener('click', showBlog);
-    </script>
 </body>
 </html>
