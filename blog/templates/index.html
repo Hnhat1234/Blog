@@ -60,8 +60,8 @@
 
     <div class="pagination">
         {% if page_obj.has_previous %}
-            <a href="?page=1" class="pagination-btn"><< First</a>
-            <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn">< Previous</a>
+            <a href="?page=1" class="pagination-btn"> First</a>
+            <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn"> Previous</a>
         {% endif %}
 
         <span class="pagination-info">
