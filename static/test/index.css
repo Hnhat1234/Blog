@@ -146,8 +146,9 @@ body {
 
 .home-image img {
     display: block;
-    width: min(100%, 280px);
-    height: auto;
+    width: 100%;
+    height: clamp(220px, 38vw, 420px);
+    object-fit: cover;
     border-radius: 18px;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
 }
@@ -237,7 +238,7 @@ body {
     }
 
     .home-image img {
-        width: min(100%, 260px);
+        height: clamp(180px, 64vw, 320px);
         border-radius: 14px;
     }
 
