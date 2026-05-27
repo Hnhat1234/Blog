@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 echo "=== Starting build.sh ==="
 
 # Show each command (great for debugging)
