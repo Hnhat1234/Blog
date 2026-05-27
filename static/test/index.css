@@ -11,6 +11,7 @@ body {
     color: #171717;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 .site-header,
@@ -109,6 +110,21 @@ body {
     border-radius: 24px;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
     backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.overview-card::after {
+    content: "";
+    position: absolute;
+    right: -10%;
+    bottom: -40%;
+    width: 16rem;
+    height: 16rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+    animation: drift 8s ease-in-out infinite;
+    pointer-events: none;
 }
 
 .overview-kicker {
@@ -157,6 +173,29 @@ body {
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
 }
 
+.animate-on-load {
+    animation: rise-in 0.8s ease both;
+}
+
+.animate-delay-1 {
+    animation-delay: 0.12s;
+}
+
+.animate-delay-2 {
+    animation-delay: 0.22s;
+}
+
+.reveal-section {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .site-footer {
     border-top: 1px solid #e5e5e5;
 }
@@ -201,6 +240,40 @@ body {
     object-fit: contain;
 }
 
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes drift {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(-18px, -12px, 0) scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-on-load,
+    .overview-card::after,
+    .reveal-section {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
 @media (max-width: 768px) {
     .header-inner,
     .footer-inner {
@@ -226,6 +299,11 @@ body {
 
     .overview-card {
         padding: 1.5rem;
+    }
+
+    .overview-card::after {
+        width: 11rem;
+        height: 11rem;
     }
 
     .overview-copy h1 {

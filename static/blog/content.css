@@ -8,6 +8,7 @@ body {
         linear-gradient(rgba(245, 245, 245, 0.84), rgba(245, 245, 245, 0.84)),
         url("../Image/background.jpg") center / cover fixed;
     color: #142423;
+    overflow-x: hidden;
 }
 
 .breeze-backdrop {
@@ -95,6 +96,17 @@ article {
 
 .article-header {
     margin-bottom: 1.5rem;
+}
+
+.reveal-block {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal-block.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .article-kicker {
@@ -308,5 +320,23 @@ article {
     .article-footer {
         align-items: stretch;
         flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reading-progress span,
+    .reveal-block,
+    .toolbar-link,
+    .copy-link {
+        transition: none;
+    }
+
+    .reveal-block {
+        opacity: 1;
+        transform: none;
     }
 }

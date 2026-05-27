@@ -15,6 +15,7 @@ body {
     color: #171717;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 .site-header,
@@ -113,6 +114,24 @@ body {
     backdrop-filter: blur(10px);
 }
 
+.hero-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-panel::after {
+    content: "";
+    position: absolute;
+    right: -10%;
+    bottom: -45%;
+    width: 16rem;
+    height: 16rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+    animation: drift 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
 .overview-kicker {
     margin: 0 0 0.75rem;
     color: #737373;
@@ -200,6 +219,17 @@ body {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     backdrop-filter: blur(10px);
+}
+
+.reveal-card {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.2s ease;
+}
+
+.reveal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .post-box:hover {
@@ -337,6 +367,52 @@ body {
     object-fit: contain;
 }
 
+.animate-on-load {
+    animation: rise-in 0.8s ease both;
+}
+
+.animate-delay-1 {
+    animation-delay: 0.12s;
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes drift {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(-18px, -12px, 0) scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .animate-on-load,
+    .hero-panel::after,
+    .reveal-card {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
 @media (max-width: 900px) {
     .posts-container {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -369,6 +445,11 @@ body {
 
     .blog-overview > div {
         padding: 1.5rem;
+    }
+
+    .hero-panel::after {
+        width: 11rem;
+        height: 11rem;
     }
 
     .blog-overview h1 {
