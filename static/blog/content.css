@@ -98,17 +98,6 @@ article {
     margin-bottom: 1.5rem;
 }
 
-.reveal-block {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.55s ease, transform 0.55s ease;
-}
-
-.reveal-block.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
 .article-kicker {
     margin: 0 0 0.5rem;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -329,14 +318,8 @@ article {
     }
 
     .reading-progress span,
-    .reveal-block,
     .toolbar-link,
     .copy-link {
         transition: none;
-    }
-
-    .reveal-block {
-        opacity: 1;
-        transform: none;
     }
 }

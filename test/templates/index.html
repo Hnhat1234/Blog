@@ -61,12 +61,13 @@
     </div>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const revealItems = document.querySelectorAll('.reveal-section');
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (prefersReducedMotion) {
+                revealItems.forEach((item) => item.classList.add('is-visible'));
                 return;
             }
 
-            const revealItems = document.querySelectorAll('.reveal-section');
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) {
