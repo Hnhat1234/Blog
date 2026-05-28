@@ -185,17 +185,6 @@ body {
     animation-delay: 0.22s;
 }
 
-.reveal-section {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.55s ease, transform 0.55s ease;
-}
-
-.reveal-section.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
 .site-footer {
     border-top: 1px solid #e5e5e5;
 }
@@ -265,8 +254,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     .animate-on-load,
-    .overview-card::after,
-    .reveal-section {
+    .overview-card::after {
         animation: none;
         opacity: 1;
         transform: none;

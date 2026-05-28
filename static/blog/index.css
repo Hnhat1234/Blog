@@ -221,17 +221,6 @@ body {
     backdrop-filter: blur(10px);
 }
 
-.reveal-card {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.2s ease;
-}
-
-.reveal-card.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
 .post-box:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
@@ -404,8 +393,7 @@ body {
     }
 
     .animate-on-load,
-    .hero-panel::after,
-    .reveal-card {
+    .hero-panel::after {
         animation: none;
         opacity: 1;
         transform: none;
