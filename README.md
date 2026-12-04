@@ -1,6 +1,6 @@
 # Overview
 
-Personal blog using django.
+Simple personal Blog using Django.
 
 # Installation and Run
 
